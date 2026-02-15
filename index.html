@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Electron Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .info {
+            margin-top: 30px;
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Electron 运行成功！</h1>
+        <p>恭喜！你的 Electron 应用正在正常工作。</p>
+        <div class="info">
+            <p>平台: <span id="platform"></span></p>
+            <p>Electron 版本: <span id="electron-version"></span></p>
+            <p>Chromium 版本: <span id="chrome-version"></span></p>
+            <p>Node.js 版本: <span id="node-version"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // 显示版本信息
+        document.getElementById('platform').textContent = navigator.platform;
+        
+        // 如果你有预加载脚本暴露了 versions，可以这样显示：
+        if (window.versions) {
+            document.getElementById('electron-version').textContent = window.versions.electron;
+            document.getElementById('chrome-version').textContent = window.versions.chrome;
+            document.getElementById('node-version').textContent = window.versions.node;
+        } else {
+            // 如果没有预加载脚本，显示默认信息
+            document.getElementById('electron-version').textContent = '未知';
+            document.getElementById('chrome-version').textContent = navigator.userAgent.match(/Chrome\/(\S+)/)?.[1] || '未知';
+            document.getElementById('node-version').textContent = process?.versions?.node || '未知（需要预加载脚本）';
+        }
+    </script>
+</body>
+</html>
